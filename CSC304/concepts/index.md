@@ -1,0 +1,11 @@
+# Concept
+
+* [Mechanism design with money: setup and desiderata](mechanism-design.md) - The formal model of a mechanism (an outcome rule plus a payment rule) over privately-valued agents, and the four properties used to judge one — truthfulness, individual rationality, no payments to agents, and welfare maximization.
+* [Nash equilibrium](nash-equilibrium.md) - The definition of Nash equilibrium, pure Nash equilibria, Nash's existence theorem, the indifference principle for computing mixed equilibria, and the assumptions behind the solution concept.
+* [Normal form games and strategy dominance](normal-form-games.md) - The matrix representation of a simultaneous-move game, pure vs. mixed strategies, and when one strategy dominates another.
+* [Potential games, congestion games, and Braess's paradox](potential-games.md) - Potential functions as a tool for proving pure Nash equilibria exist, congestion games as their general form, and the counterintuitive case where adding an option makes equilibria worse.
+* [Price of anarchy and price of stability](price-of-anarchy-and-stability.md) - Measuring how far Nash equilibria can be from the social optimum — worst case (anarchy) and best case (stability) — with the general bound for cost-sharing games, and why it's tight.
+* [Single-item Vickrey auction](vickrey-auction.md) - The second-price sealed-bid auction rule for a single item, the intuition for why it's strategyproof, and the case-by-case proof that truthful bidding is a dominant strategy.
+* [Stackelberg (sequential) games](stackelberg-games.md) - Sequential-move games where a leader commits to a strategy first and a follower best-responds, why committing first is never worse than playing Nash, and the zero-sum special case.
+* [Vickrey-Clarke-Groves (VCG) auction](vcg-auction.md) - The generalization of the Vickrey auction to arbitrary outcome sets — pick the welfare-maximizing outcome, charge each agent the externality they impose on everyone else — and why it is simultaneously strategyproof, individually rational, requires no negative payments, and maximizes welfare.
+* [Zero-sum games, maximin, and minimax](zero-sum-games.md) - Two-player games where rewards sum to zero, the worst-case-optimal strategy for each side, and why those strategies meet exactly at the value of a Nash equilibrium.

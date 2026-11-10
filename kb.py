@@ -33,7 +33,7 @@ def concepts():
         if (
             p.name != "index.md"
             and not any(part.startswith(".") for part in rel.parts)
-            and not any((parent / ".git").exists() for parent in p.parents if parent != ROOT)
+            and not any((parent / ".git").exists() for parent in p.parents if parent != ROOT and ROOT in parent.parents)
         ):
             yield p
 
