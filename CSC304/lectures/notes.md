@@ -453,9 +453,9 @@ __VCG Auction__:
     - By definition, since $f$ choosesthe outcome maximizing the sum of reported values
   - For example, watch Oct19 lecture from about 35 minutes
 
-<!-- smkb:ingested-through -->
-
 ## Lec 10
+
+*See also: [Sponsored search auctions: VCG and GSP](../concepts/sponsored-search-auctions.md), [Bayes-Nash equilibrium and incomplete information](../concepts/bayes-nash-equilibrium.md).*
 
 Sponsored Search Auctions:
 - Search engine recieves a query
@@ -512,3 +512,17 @@ Bayes-Nash Incentive Compatibility:
     - Bayes NE
       - Given a strategy profile $\vec{s} = (s_1, \dots, s_n)$
         - Expected utility to agent $i$ is $$E_{\{v_j \sim D_j\}_{j \neq 1}}[u_i(s_1(v_1), \dots, s_n(v_n))]$$ where utility $u_i$ is "value derived - payment charge" under the outcome implemented when each agent $j$ bids $s_j(v_j)$
+      - $\vec{s}$ is a Bayes-NE (BNE) if $s_i$ is the best strat for agent $i$ given $\vec{s}_{-i}$
+        - "IDK what others' values are. But ik they are rational players, so i can reason about what strategies they might use"
+
+    - Comparison btwn BNE and NE:
+      - NE: _Given_ their strats and values, I'm doing the best I can
+      - BNE: _Given_ their strats and _in expectation over_ the values, I'm doing the best I can
+      - Dominant strat eq: (each player plays their dominant action) _Regardless of_ their strats and values, I'm doing the ebst I can
+
+> Important note: $\Pr(x < X) = X$ and $\Pr(x \leq X) = X$
+
+$$\mathbb{E}[u_i] = \Pr(\text{win})\cdot\mathbb{E}[u_i\mid\text{win}] + \Pr(\text{lose})\cdot\mathbb{E}[u_i\mid\text{lose}]$$
+In an auction, $u_i=0$ on losing, so this collapses to $\mathbb{E}[u_i]=\Pr(\text{win})\cdot\big(\mathbb{E}[\text{value}\mid\text{win}]-\mathbb{E}[\text{payment}\mid\text{win}]\big)$ — exactly the part (e) formula. Any BNE expected-utility derivation in a 2-player auction will have this shape.
+
+<!-- smkb:ingested-through -->

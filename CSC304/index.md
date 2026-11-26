@@ -4,7 +4,7 @@
 
 # Subdirectories
 
-* [concepts](concepts/index.md) - Contains 9 entries.
+* [concepts](concepts/index.md) - Contains 11 entries.
 * [lectures](lectures/index.md) - Contains 1 entry.
 * [practice](practice/index.md) - Contains 1 entry.
 * [references](references/index.md) - Contains 1 entry.

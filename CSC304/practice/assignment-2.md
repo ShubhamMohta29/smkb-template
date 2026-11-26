@@ -49,7 +49,7 @@ $$\sum_i p_i = \sum_{i\in P}(v_i-D) = \Big(\sum_{i\in P}v_i\Big) - kD \leq T - k
 
 ## Q3 — Sponsored Search
 
-**Approach:** Sort bidders by value and slots by clickthrough rate; the welfare-maximizing (and GSP) allocation always matches rank-for-rank (highest value to highest CTR — an exchange/rearrangement argument). VCG's per-slot price is the externality the assigned bidder imposes on everyone else; GSP's is just the next bidder's bid. Part (c) is cleanest derived directly from the externality definition rather than memorizing a formula — it telescopes into exactly the comparison needed.
+**Approach:** Sort bidders by value and slots by clickthrough rate; the welfare-maximizing (and GSP) allocation always matches rank-for-rank (highest value to highest CTR — an exchange/rearrangement argument). [VCG's](../concepts/sponsored-search-auctions.md) per-slot price is the externality the assigned bidder imposes on everyone else; GSP's is just the next bidder's bid. Part (c) is cleanest derived directly from the externality definition rather than memorizing a formula — it telescopes into exactly the comparison needed.
 
 **Answer:**
 
@@ -73,7 +73,7 @@ This holds **slot by slot**, so summing over $j=1,\dots,k$: $\text{VCG revenue} 
 
 ## Q4 — Bayes-Nash Equilibria
 
-**Approach:** Follow the hint exactly: assume the buyer is truthful ($p_b=v_b$), find the seller's best-response $p_s(v_s)$, then check the buyer's best response given *that* seller strategy is indeed truthful. Both are expected-utility maximizations over a trade probability that's linear in the uniform draw, so each reduces to a one-variable calculus optimization.
+**Approach:** Follow the hint exactly: assume the buyer is truthful ($p_b=v_b$), find the seller's best-response $p_s(v_s)$, then check the buyer's best response given *that* seller strategy is indeed truthful. Both are expected-utility maximizations over a trade probability that's linear in the uniform draw, so each reduces to a one-variable calculus optimization. See [Bayes-Nash equilibrium](../concepts/bayes-nash-equilibrium.md) for the general BNE definition this instantiates.
 
 **Answer:** Assume $p_b=v_b\sim U[0,1]$. Seller's expected utility from quoting $p_s\in[0,1]$: trade happens iff $v_b\geq p_s$, probability $1-p_s$, so
 $$E[u_s] = (p_s-v_s)(1-p_s) \;\Rightarrow\; \frac{d}{dp_s}=1-2p_s+v_s=0 \;\Rightarrow\; p_s(v_s) = \frac{1+v_s}{2}$$

@@ -431,3 +431,217 @@ A dataset is __linearly separable__ if there exists a hyperplane that perfectly 
 ![Example Constraining Weight Space](ExConstrainWeightSpace.png)
 
 In practice, most data sets are not linearly separable, and hence a linear model will misclassify at least one data point for such a dataset.
+
+
+$$y_k = \text{softmax}(z_1,\dots,z_K)_k = \frac{\exp(z_k)}{\sum^K_{m=1}\exp(z_m)}$$
+- outputs form a probability distribution over $K$ classes
+- preserves order: larger $z_k$, larger $y_k$. exponents amplify diff
+- generalizes sigmoid from binary to $K$ classes
+- smooth version of $\argmax$. suitable for grad desc.
+- $$L_{CE}\mathbf{(y,t) = -t^\top \log(y)} = \sum^K_{k=1}t_k\log(y_k)$$
+- $$\mathbf{w}_k \leftarrow \mathbf{w}_k - \frac\alpha N\sum^N_{i=1}(y_k^{(i)}-t_k^{(i)})\cdot \mathbf{x}^{(i)}$$
+- ![](LogisticVsSoftmax.png)
+
+## Week 5
+
+### Readings
+Logistic regression classifier computes predictions as $$y = \sigma (\mathbf{w^\top x} + b)$$ where $\sigma = \frac{1}{1 + e^{-z}}$. For $\sigma(z) = 0.5$, as the boundary threshold ($z=0$), the boundary is the set $\{\mathbf{x:w^\top x} + b =0\}$ which is a hyperplane. For binary classification, this means that we can only separate the two classes if they are linearly separable.
+> two sets of points are linearly spearable if there exists a hyperplane that perfectly separates them.
+
+So, if a true decision boundary is curved or has multiple disconnected regions, a linear model will not be able to perfectly classify this data ever.
+
+Theorem: XOR is not linearly separable\
+Proof 1: ![](AlgebraProofXORNotLinearlySeprable.png)\
+Proof 2: ![](GeomatricProofXORNotLinearlySeprable.png)
+> A __half space__ in $\mathbb{R}^d$ is the set of all points on side of a hyperplane, $$H = \{\mathbf{x} \in \mathbb{R}^d: \mathbf{a^\top x} + b \geq 0\}$$ for some $\mathbf{a} \in \mathbb{R}^d$ and $b \in \mathbb{R}$. The boundary $\{\mathbf{x:a^\top x} + b = 0\}$ is the hyperplane
+
+> A set $S \subseteq \mathbb{R}^d$ is __convex__ if for every two points $\mathbf{x}^{(a)}, \mathbf{x}^{(b)} \in S$ and every $\lambda \in [0,1]$, the point $\lambda \mathbf{x}^{(a)} + (1 - \lambda)\mathbf{x}^{(b)}$ also lies in $S$. Intuitively, the line segment connecting any two points in $S$, stays inside $S$
+
+> Important to note: a linear decision boundary divides teh data space into 2 halfspaces.each halfspace is convex, and for 2 points in a halfspace, the line segment joining them is also in the halfspace. And for the proof question for this, js say the thing mentioned jn and how 2 of the points and the joining line segment are in one half space and 2 are in another and their intersection point is in both so by contradiction it is not linearly separable
+
+Linear models can not capture datasets that are not linearly seprabale, but we can soemtimes overcome this by using feature maps. However, This feature engineering approach can create more expressive models, but the choice of features requires domain knowledge and manual experimentation. The right interactions are not obvious. Moreover, the number of possible features grows combinatorially. For $d$ inputs, all degree-2 products give $O(d^2)$ new features, which becomes infeasible for large $d$. Adding features aggressively without regularization can also lead to overfitting.
+
+![](ArtificialNeuron.png)
+This is essentially what a neuron looks like: axons deliver signals, synapses connect neurons, dendrites receive inputs, cell body integrates the information. Values $x_1 - x_3$ (input features of $\mathbf{x}$) represent electrical signals arriving from other neurons. THese signals through synpases into the dendrites and each synpase has an assosciated weight $w_1 - w_3$ (the learned parameter, $\mathbf{w}$) that models the strength and sign of that synpatic connection (larger weight amplifies, smaller dampens and negative produces an inhibitory effect). Cell body processes the incoming signals and sends the processed signal to a non-linear activation function $f$ (when its the identitiy function, it is the same as a linear model) that determines whether and how the neuron fires given the signal. The neuron output is $y = f(\sum_j w_jx_j + b)$ or equivalently $y = f(\mathbf{w^\top x} + b)$
+
+![](LogisticRegression.png) ![](SoftmaxOneLayer.png)\
+Linear models, such as logistic regression and softmax regression, can all be interpreted as neural networks with a single layer. This perspective will serve as a foundation as we move on to deeper and more expressive models.\
+Access the interactive model @ https://www.teach.cs.toronto.edu/~csc311notes/neural_networks/neuron_intro.html#fig-network-diagram-conventions to to get a refresher
+
+
+![](MultiLayerPerceptron.png)\
+A neural network combines many neurons to represent complex non-linear functions. The neurons are arranged into layers, and the layers are stacked to form a network. There are three types of layers: input, one or more hidden, and output.
+> A __unit__ is any node in a neural network. A __neuron__ is a unit that computes its outputs from its inputs.
+
+Each node in th hidden and output layer is a neuron bcz it recieves input and processes it.
+
+> A __computational layer__ is a layer whose units are neurons.
+
+The above image forms a directed acyclic graph (DAG) and is also called a feedforward neural network.
+> __feedforward neural network__ is a neural network whose computations flow only from earlier layers to later ones with no feedback loops. Networks with loops are called __recurrent neural networks__.
+
+> A __fully connected layer__ is a layer in which every unit recieves input from every unit in the previous layer, and only from those units.
+
+> A __multi-layer perceptron__ is a feedforward neural network with one or more hidden layers between the input and output layers, in which every layer is fully connected.
+
+We skip the input layer when counting the number of layers in an MLP bcz it does not perform any computation.
+
+3-layer MLP for the attached image:
+- Notation: ![](3-LayerMLPNotation.png)
+Also access https://www.teach.cs.toronto.edu/~csc311notes/neural_networks/multi_layer_perceptron.html#notation to read up
+- Computations: ![](HiddenLayerComputation1.png) ![](HiddenLayerCOmputation2.png) ![](HiddenLayerComputationLayer2.png)
+- Output layer performs the same things as the hidden layer but with $\mathbf{h}^{(2)}$ as its input
+
+For a generic one:
+- Notation: ![](GenericMLPNotation.png)
+- Hidden layer computation: ![](GenericHiddenLayerComputation.png)
+- Output layer computation and loss: ![](OutputLayerComputationAndLoss.png)
+
+![](SummaryMLP.png)
+> __Activation function__ $f: \mathbb{R} \to \mathbb{R}$ is typically a non-linear scalar function
+
+In an MLP, $f$ is applied element wise to a layer's pre-activations $\mathbf{z}^{(m)}$ to produce that layer's activation $\mathbf{a}^{(m)}$. The only excpetion is softmax bcz it acts on the entire pre-activation vector rather than each element.
+
+- __Sigmoid__: $$\sigma(z) = \frac1{1 + e^{-z}}$$
+  - appeals:
+    - smooth and everywhere diff'able. makes gradient based training possible
+    - mimics the biologicla intuition of a neuron firing. we cna interpret the sigmoid's output as the neuron's rate of firing or the probability that it fires.
+  - drawbacks:
+    - saturation: for a high magnitude pre-activation (i.e $|z|$ is large), the sigmoid function becomes saturated. its nearly flat in those regions with derivative almost 0. grad descent barely updates a saturated units incoming weights.'
+    - vanishing gradient problem: the derivative attains a max of 0.25 at $z$=0, so change in the input alwasy produces a smaller change in the output. by chain rule, the derivative of the network's output with respect to a weight in the early layer is a product with one $\sigma '$ factor with every sigmoid layer btwn that weight and the output. Each factor is at most 0.25, so weights in the early layersof a deep network learn very slowly
+    - cannot change a unit's incoming weights in different directions which slows down training. sigmoid activations are always positive. spose layer $m$ uses sigmoid, then every input to a unit in $m+1$ is positive, so increasing any of the unit's incoming weights increases its pre-activation. so each grad descent update must either increase all these weights, or decrease them. if a good soln reqs increasing sm weights and decreasing the others, grad descent has to zig-zag to it.
+
+- __Hyperbolic Tangent__ ($\tanh$): $$\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}} = 2[\sigma(2z)] - 1$$
+This just shrinks the sigmoid horiztonally by factor of 2, stretches it vertically by factor of 2 and shifts it all down 1 unit.
+  - has the same appeals as the sigmoid
+  - key difference; $\tanh$ produces outputs in [-1,1] instead of [0,1]
+    - this fixes the third problem bcz the units of layer $m+1$ can hv diff signs
+  - still suffers from saturation
+  - still suffers from vanishing gradient, but its not as bad bcz now the maximum gradient is $4\times$, so the gradients shrink more slowly with depth.
+
+- __Rectified Linear Unit__ (ReLU): $$\text{ReLU} = \max(0,z) = \begin{cases}z \text{ if } z\geq 0 \\ 0 \text{ if } z < 0\end{cases}$$ Basically, passes positivepre-activations unchanged and clamps the negative ones.
+  - appeals:
+    - cheap to compute
+    - close to linear
+    - avoids vanishing grad problem. $\text{ReLU'} = \begin{cases}1 \text{ if } z > 0 \\ 0 \text{ if } z < 0\end{cases}$. Value at $z=0$ isn't that important.
+  - drawbacks:
+    - dead neurons: neuron is dead when grad descent can no longer update its incoming weights. A unit whose pre-activation is negative for every training input awasy outputs 0 and recs a gradient of exactly 0. grad desc doenst update its incming weights so the unit never recovers. Variants such as Leaky ReLUand ELU address this by allowing a small, non-zero output for negative pre-activations.
+
+- __Threshold (Step Function)__: $$f(z) = \begin{cases}1 \text{ if } z\geq 0 \\ 0 \text{ if } z < 0\end{cases}$$ Most directly captures teh "fire or doesnt fire" view of biological neurons
+  - can __not__ be used with grad desc cuz it has grad 0 everywhere except at $z=0$, where it is undefined. This method is pretty much obsolete.
+
+- Choice of activation function: it is a hyperparameter we set before trianing starts. the decision is made separately for hidden and output layers.
+  - for the hidden layers: activation function should be non-linear and support gradient-based training. hidden layers compute learned features rather than the final prediction, the choice is driven by how well the network trains. ReLU is a common default, with $\tanh$ a reasonable alternative when zero-centred activations matter.
+  - The activation function for the output layer is determined by the task. For regression, we often use the identity, which produces a real-valued prediction. For multi-class classification, we typically use the softmax function
+
+## Week 6
+
+By repeated substitution, any number of layers with linear activations collapses to one layer with a linear activation. Non-linear activation functions prevent this collapse.
+
+MLPs with non-linear hidden activations are universal function approximators, which means that if given enough units, they can approximate any cts function as close as we want.
+
+> A model class $\mathcal{A}$ is a universal function approximator if, for any continuous target function $f$, meaning any continuous ground-truth mapping from input $x$ to output $t$, and for any desired level of approximation error $\epsilon > 0$ , there exists some hypothesis $h \in \mathcal{A}$  such that $$|h(x)-f(x)| < \epsilon$$ for all $x$ in the domain or in a relevant, sufficiently large subset of the domain.
+
+> __Universal Approximation Theorem__: Let $\mathcal{X} \subset \mathbb{R}^D$  be compact, meaning closed and bounded. For any continuous function $f:\mathcal{X} \to \mathbb{R}$ and any $\epsilon > 0$, there exists an MLP with a single hidden layer, a finite number of hidden units, and a nonlinear, bounded, continuous activation function $\sigma$, such as sigmoid or $\tanh$, whose output $h(x)$ satisfies $$|h(x) - f(x)| < \epsilon$$ for all $x \in \mathcal{X}$.
+
+Limits to the theorem of universailty:
+- doesnt say how many hidden units are needed. Used 1 hidden unit for every input pattern with $t=1$, which in the worst case scenario could be $2^D$
+- a network that fits the training data may not generalize and learn the data set and overfit.
+- the theorem doesnt tell us how to find the weights. real data rarely has the structure needed to be able to calculate the weights and biases like we have done by hand
+
+
+\
+Backpropogation is basically learning via gradient descent backwards. We compute the partial derivative of the cost with respect to every weight and bias, then apply the same updates. The main challenge is efficiency. A neural network can easily have millions of weights and biases, and computing each partial derivative independently would require millions of computations per update step. However, By propagating information backward through the network and reusing intermediate computations, backpropagation computes the partial derivatives for all parameters in one backward pass. This pass takes about twice the computation of one forward pass, a small constant multiple no matter how many parameters the network has.
+
+![](ComputationGraph.png)\
+Computation graphs represent every quantity in the forward pass as a node, whereas in a network diagram they are represented as an edge. Network diagram combines the pre-activation adn the activation into one unit. Computation graphs help with expanding derivatives out so we can use chain rule for back propogation. An example is $\frac{\partial \mathcal{L}}{\partial W_{1,2}^{(3)}}$
+$$\frac{\partial \mathcal{L}}{\partial W_{1,2}^{(3)}} = \frac{\partial \mathcal{L}}{\partial a_{1}^{(3)}} \cdot \frac{\partial \mathcal{a_1^{(3)}}}{\partial z_{1}^{(3)}} \cdot \frac{\partial \mathcal{z_1^{(3)}}}{\partial W_{1,2}^{(3)}}$$
+
+![](ComputationGraph2.png)\
+> A node in a computation graph __fans out__ if ithas more than one outgoing edge, that is, if its value is used as an input to more than one downstream nodes
+
+![](SmthnWorthWritingDown.png) ##WRITE THIS IN THE CHEAT SHEET
+
+> A __backward pass__ is a traversal of the computation graph that starts at the loss $\mathcal{L} and applies the chain rule in the direction opposite to the forward pass.
+
+> __Dynamic programming__ is a technique that breaks a problem into overlapping subproblems, solves each subproblem once in an order where its dependencies are solved first, and stores each result for reuse.
+
+![](Backpropogation.png)
+![](BackPropOutputLayer.png)
+![](BackPropLayer2.png)
+![](BackPropLayer1.png)
+![](BackPropAlg.png)
+
+## Week 7
+
+Consider a Regression problem with one feature.
+> The data-generating distribution $p(x,t)$ is the joint distribution over features $x$ and targets $t$. By the chain rule of probability: $$p(x,t) = p(x)\cdot p(t|x)$$ where $p(x)$ is the marginal distribution of the features (how likely we are to encounter different feature values) and $p(t|x)$ is the conditional distribution of the targets given the features (how much the target varies even when the input stays fixed)
+
+> A learning algorithm $\mathcal{A}$ takes a training set $\mathcal{D}$ as input and produces a predictor $f$ as output $$\mathcal{A(D)} = f$$
+
+$\mathcal{D}$ is a random variable (it changes with each draw from the data-generating distribution), and since $f_\mathcal{D}$, or $f$, is a deterministic function of $\mathcal{D}$, $f$ is also a random variable.
+
+Consider and compare 2 families:
+- 15-degree polynomial regressor: $y = f(x) = w_0 + w_1x_1 + \dots w_{15}x^{15}$
+- Linear regressor: $y = f(x) = wx + b$
+
+Variance measures how much a model's predictions change when trained on different datasets drawn from the same data generating distribution. High variance model produces quite different predictions depending on which training set it happened to see, whereas a low-variance model produces similar predictions across different training sets. The polynomial regressor has high variance bcz it is highly flexible and can fit many diff curve shapes, which makes it sensitive to the data set its being trianed on.
+
+Bias measures how far the average prediction of the model is from the optimal prediction. A high bias model is consistently wrong in the same direction, regardless of the training set. The linear regressor is set to fit a straight line while the underlying fn is a sin which is a curve. No matter how much data it sees, the linear model can not model the sin function causing its avg prediction to systematically deviate from the optimal prediction
+
+Recall that given an input $x$, the target $t$ is drawn from the conditional distribution $p(t|x)$ — that is, the target $t$ is not a fixed function of the input $x$, but a random draw. This means two data points with the same input $x$ can have different target values. No deterministic model can predict both correctly. The prediction error that results from this inherent noise in the data — error that no model or algorithm can eliminate — is called the __irreducible error__ or __Bayes error__.\
+Given that some error is unavoidable, what is the best prediction we can make for a given input $x$? It is the conditional mean $\mathbb{E}[t|x]$ — the average value of the target $t$ over all possible draws from $p(t|x)$. Predicting this value minimizes the expected squared error at the input $x$: any prediction above or below the mean incurs extra error on average. A model that outputs $\mathbb{E}[t|x]$ for every input is called the __optimal predictor__ (or the __Bayes predictor__). the optimal predictor stays fixed no matter which dataset appears, because it depends only on the data-generating distribution $p(t|x)$, not on any particular training set. The Bayes error is the expected prediction error of the optimal predictor. No matter how powerful the model or how large the training set, no algorithm can do better than the Bayes error. It is a property of the data-generating distribution itself, not of any learning algorithm.
+
+![](SetupExpectedTestError.png)\
+We first isolate he variance:
+![](IsolateVariance1.png)
+Then we show that the second term is 0:
+![](IsolateVariance2.png)
+Now, $\mathbb{E}_{x,t,\mathcal{D}}[(f_\mathcal{D}(x)-t)^2] = \mathbb{E}_{x,\mathcal{D}}\big[(f_\mathcal{D}(x)-\overline{f}(x))^2\big]+\mathbb{E}_{x,t}\big[(\overline{f}(x)-t)^2\big]$
+> The average predictor $\overline{f}$ is the average of predictors trained on all possible training sets drawn from the data-generating distribution. $$\overline{f}(x)=\mathbb{E}_\mathcal{D}\big[f_\mathcal{D}(x)\big]$$
+
+We do a similar thing for bias error, where we take the second term after the variance decomposition and split it:
+![](Bias.png)
+Leaves us with $\mathbb{E}_{x,t}\big[(\overline{f}(x)-t)^2\big] = \mathbb{E}_x\big[(\overline{f}(x)-\overline{y}(x))^2\big] + \mathbb{E}_{x,t}\big[(\overline{y}(x)-t)^2\big]$
+
+> The variance of a learning algorithm $\mathcal{A}$ measures the expected variation in the predictors $f_\mathcal{D}(x)$ across different training sets $\mathcal{D}$. $$\mathbb{E}_{x,\mathcal{D}}[(f_\mathcal{D}(x)-\overline{f}(x))^2]$$
+
+> The bias of a learning algorithm $\mathcal{A}$ measures the expected amount of systematic deviation from the average predictor $\overline{f}(x)$ to the optimal predictor $\overline{y}(x)$. $$\mathbb{E}_x\big[(\overline{f}(x)-\overline{y}(x))^2\big]$$
+
+> The Bayes error of a problem (shown below) measures the amount of noise inherent in the problem, due to multiple test data points having the same features $x$ but different target values $t$. $$\mathbb{E}_{x,t}\big[(\overline{y}(x)-t)^2\big]$$
+
+We have already seen, intuitively, that bias and variance tend to move in opposite directions as we change the algorithm’s capacity. That is, there is a bias-variance tradeoff. The toy example illustrates this directly. The linear regression algorithm is high bias, low variance: its predictions are consistently wrong in the same way, but stable across training sets. The degree-15 polynomial is low bias, high variance: on average it approximates the optimal predictor $\overline{y}$ well, but its predictions swing widely depending on which training set it saw.
+
+In practice, we cannot directly compute bias or variance for a real problem. Instead, we need to gather indirect evidence from the gap between training error and validation error. If both training error and validation error are high, the model is likely suffering from high bias. The fix is to increase capacity, for example by using a more expressive model or reducing regularization. If training error is low but validation error is substantially higher, the model is likely suffering from high variance. Fixes include collecting more training data, adding regularization, or using ensemble methods, to be discussed in the next section.
+
+In theory, using a simpler model would also be an option to manage variance. However, high variance is easier to diagnose than high bias, since both high bias and high Bayes error manifest in high training and validation error, and are difficult to distinguish. We therefore almost always start by using a model that will overfit, and then use methods like regularization to control that overfitting. In practical applications, knowing that the Bayes error is high may be a cue to change the learning problem. It might tell you that additional features are required, or that the problem space should be restricted.
+
+The core idea behind ensemble methods is to train several different high-variance models, and combine their predictions together: e.g., by averaging the predictions (in a regression problem) or having the models “vote” on the prediction (in a classification problem).
+
+Mathematics of model averaging:
+- $M$ independent training sets $\mathcal{D_1, D_2, \dots, D}_M$ and we train each using the algo $\mathcal{A}$
+- $f_m(\mathbf{x})$ is the prediction from the $m$-th model
+- avergae these to get $f_{\text{ens}}(\mathbf{x}) = \frac1M\sum^M_{m=1}f_m(\mathbf{x})$
+- Bayes error stays unchanged bcz its a property of the data generating distribution itself
+- ![](Ensemble.png)
+
+Instead of drawing new training datasets from the true distribution, we draw them from the empirical distribution defined by our training data. That is, we take our single training set with $n$ examples and create $M$ new datasets, each of size $n$, by sampling with replacement from the original training set. This process is called bootstrap sampling, and the resulting ensemble method is called bootstrap aggregation, or bagging for short.\
+This strategy is justified because as the size of the training set grows, the empirical distribution converges to the true distribution. In the limit as $n \to \infty$, sampling from the empirical distribution is equivalent to sampling from the true distribution. In practice, with finite datasets, bootstrap sampling provides a reasonable approximation.
+![](HowBootStrappingWorkds.png)
+The goal of bagging is to reduce variance without increasing bias, while being data efficient. Thus, each individual model in the ensemble may have high variance, but by averaging their predictions, we smooth out the variance.
+> A learning method is data efficient if it can make effective use of available training data without requiring additional data collection. A data-efficient method extracts more useful information from the same amount of training data, effectively increasing the information content we can learn from the training examples.
+
+In practice, the variance reduction achieved by bagging is not as dramatic as the idealized theory suggests. The reason is that the bootstrap samples are not truly independent. They are all drawn from the same finite training set, and they overlap substantially. This overlap induces correlation between the models in the ensemble.![](EffectOfCorrelation.png)
+This observation leads to an interesting and somewhat counterintuitive strategy: if correlation (due to sharing training data) is limiting the effectiveness of bagging, we can reduce the correlation by making the models more different. This can mean using different learning algorithms in the ensemble (e.g., different choices of hyperparameters or initial settings), or injecting additional randomness into the learning process.
+
+\
+$\space$
+> A random forest is a bagged ensemble of decision trees where, when constructing each node of each decision tree, we randomly select a subset of features and only consider splits on those features.
+
+This additional randomness makes individual trees more different from each other, even if similar data is used to train the trees. Effectively, this randomness decorrelates the trees and improves the variance reduction compared to standard bagging.
+The additional randomness in the random forest comes at a small cost: each individual tree might be slightly worse because it considers fewer features. However, the reduction in correlation more than compensates for this, and the ensemble as a whole performs better. This is another manifestation of the ensemble principle: by having diverse models that make different mistakes, the ensemble can correct for individual errors.
+- Bagging works best when the base learner is unstable, as the variance reduction benefit is most pronounced for high-variance models. Decision trees, neural networks, and nearest neighbor methods benefit substantially from bagging because small changes in the training data lead to large changes in their predictions.
+- The number of bootstrap samples $M$ is a hyperparameter that can be tuned. Generally, more models lead to better performance, but with diminishing returns. Increasing $M$ from 10 to 100 might provide a noticeable improvement, but increasing from 100 to 1000 might not.
+- bagging increases both training and prediction time because we must train and evaluate all $M$ models and aggregate their predictions. The computational cost scales linearly with $M$ for both training and inference
+- When tuning hyperparameters for ensemble models, it is crucial to optimize for the entire ensemble’s performance, not the performance of individual models. This is because the goal of ensemble methods is to combine multiple models to achieve better overall performance, even if individual models might be slightly worse.
+- Finally, bagging assumes that all models should be weighted equally. This is reasonable when the models are statistically equivalent, but if some models are known to be more reliable than others, it may be beneficial to use a weighted average. In practice, the unweighted average works well in most cases.
